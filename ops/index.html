@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f7f4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-d9x53irO/GoWnFwEu+vilWW2NYPRs8CXg/b/y6SGHJ0='; form-action 'none'; base-uri 'none'">
+<title>カドリア｜運営ダッシュボード</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#f4f7f4;color:#173a39;font:15px/1.6 system-ui,'Yu Gothic',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:auto;padding:22px 17px 40px}
+header,.row,.actions,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;font-size:20px;letter-spacing:.08em}
+button,input{font:inherit;border:0;border-radius:13px;padding:11px 14px;min-height:46px}
+button{font-weight:650;color:#155c53;background:#e2efea;cursor:pointer}button:disabled{opacity:.5}
+button.link{font-size:13px;background:transparent;padding:8px}
+h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:.02em}h2{font-size:16px}
+small,.muted,footer,.legend{color:#54716e;font-size:12px}
+section,form{border-radius:23px;background:white;padding:20px;margin-top:14px;border:1px solid #e1eae6}
+form{margin:10vh auto 0;max-width:418px;padding:25px}
+label{font-size:14px;display:block;margin-top:20px;font-weight:650}
+input{width:100%;display:block;margin-top:6px;background:#f6f9f8;border:1px solid #ccdcd6;color:#173a39;font-size:16px}
+input:focus-visible,button:focus-visible{outline:3px solid #e5ad43}
+.primary{background:#10685b;color:white;width:100%;margin:24px 0 14px}
+#notice{background:#fff1da;border-radius:14px;padding:12px 16px;color:#854316;margin:12px auto}
+.actions{margin-top:18px}.actions button{font-size:13px}
+.hero{background:#104f49;color:white;border:0;position:relative;overflow:hidden;padding:22px}
+.hero small,.hero .legend{color:#d0e8dd}
+.pill{font-size:12px;font-weight:700;border-radius:20px;padding:5px 11px;background:#c4efce;color:#104f49}
+.pill.eco{background:#ffe19e;color:#694e1c}
+.big{font-size:58px;line-height:1.25;margin-right:6px;letter-spacing:-.04em}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;border-top:1px solid #ffffff36;padding-top:14px}
+.mini b{font-size:22px;margin-right:4px}
+#bars{height:72px;display:flex;align-items:end;gap:3px;margin:16px 0 4px}
+#bars i{flex:1;background:#60c6aa;border-radius:4px 4px 1px 1px;min-height:3px}
+#bars i:last-child{background:#ffcc72}
+#bars i.missing{background:#ffffff35}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid section{padding:17px}
+.grid b{display:block;font-size:28px;line-height:1.4}
+.grid small{display:block}
+.line{padding:14px 0;border-bottom:1px solid #e4eee9}
+meter{display:block;width:100%;height:20px;accent-color:#178474}
+details{margin-top:12px;font-size:13px}summary{cursor:pointer;padding:6px 0;font-weight:650}
+a{color:#14675a}footer{text-align:center;margin-top:20px}
+#demo{background:#ffe7b7;color:#704709;text-align:center;padding:6px}
+@media(max-width:360px){main{padding:14px 11px}section,form,.hero{padding:15px}.grid section{padding:12px}h1{font-size:20px}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;gap:4px}
+.trio b,.dl b{display:block;font-size:22px;letter-spacing:-.04em}
+.dl{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}
+#hourly{display:flex;gap:3px;align-items:end;height:90px;margin:14px 0 2px}
+#hourly i{flex:1;min-height:2px;border-radius:4px 4px 0 0;background:#59b6a2}
+#hourly .best{background:#e9a435}
+#breakdown .row{font-size:14px;margin-top:10px}
+#breakdown i{display:block;height:6px;border-radius:5px;background:#2e9885}
+#breakdown div.track{background:#eef4f2;border-radius:6px;margin-top:4px}
+#breakdown h3{font-size:13px;color:#54716e;margin:18px 0 0}
+#pickHour{width:100%;accent-color:#10685b;min-height:34px;margin:0;padding:0}
+</style>
+<div id="demo" hidden>見本画面 ・ すべて架空の数値です</div>
+<main>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="16" height="16" rx="5" fill="#138675"/><rect x="19" width="16" height="16" rx="5" fill="#efb851"/><rect y="19" width="16" height="16" rx="5" fill="#6bc4b1"/><rect x="19" y="19" width="16" height="16" rx="5" fill="#144d49"/></svg>カドリア</div><button id="exit" class="link" hidden>ログアウト</button></header>
+<p id="notice" role="alert" hidden></p>
+<form id="login" method="post">
+<h1>運営ダッシュボード</h1><p class="muted">登録済みの閲覧メンバー専用です。</p>
+<label>メールアドレス<input type="email" autocomplete="username" required id="mail" autocapitalize="none"></label>
+<label>パスワード<input type="password" autocomplete="current-password" required id="pass"></label>
+<button class="primary" id="enter">ログイン</button>
+<p class="muted">カドリア運営用のパスワードを入力してください。GoogleやAppleのパスワードは使いません。</p>
+</form>
+<div id="panel" hidden>
+<div class="actions"><div><h1>対戦のようす</h1><small id="stamp"></small></div><button id="refresh">↻ 更新</button></div>
+<section class="hero">
+<div class="row"><h2>オンライン対戦中</h2><span class="pill" id="mode"></span></div>
+<div><b class="big" id="online"></b>人</div>
+<div class="mini"><div><small>マッチング待ち</small><br><b id="waiting"></b>人</div><div><small>計測開始後の最高</small><br><b id="peak"></b>人</div></div>
+<div id="bars" role="img" aria-label="過去24時間の各時間帯の最大同時対戦人数"></div>
+<div class="legend"><span>23時間前</span><span>各時間のピーク</span><span>今</span></div>
+</section>
+<div class="grid">
+<section><small>今日の対戦者</small><b id="players"></b><small>人 ・ 重複を除く</small></section>
+<section><small>今日の終了試合</small><b id="matches"></b><small>試合 ・ 日本時間</small></section>
+</div>
+<section id="money">
+<div class="row"><h2>収益と広告費</h2><select id="period" aria-label="収益の期間" style="font:inherit;color:inherit;border:1px solid #ccdcd6;border-radius:10px;background:white;padding:9px"><option value="7">直近7日</option><option value="30">直近30日</option></select></div>
+<div id="reports"></div>
+<details><summary>金額の見方</summary>各サービスの前日までの集計です。広告収入はUTC、Appleの課金は米国太平洋時間、集客費は日本時間です。Appleの受取見込額は手数料や税の控除後で、返金を反映します。実際の入金額とは異なることがあります。期間に欠けがある場合は取得分だけを表示します。</details>
+</section>
+<div id="stats" hidden>
+<section><h2>App Store 初回ダウンロード</h2>
+<div class="dl"><div><small>取得済み合計</small><b id="downloads"></b></div><div><small>直近7日分</small><b id="recent"></b></div></div>
+<p class="muted" id="dlstatus"></p></section>
+<section><h2>アクティブユーザー</h2>
+<div class="trio"><div><small>今日</small><b id="dau"></b></div><div><small>直近7日</small><b id="wau"></b></div><div><small>直近30日</small><b id="mau"></b></div></div>
+<p class="muted">ミッションの記録またはオンライン対戦開始があったアカウント数。期間内の重複を除き、オフラインのみの利用は含みません。</p>
+</section>
+<section><div class="row"><h2>遊ばれている時間帯</h2><small>直近7日</small></div>
+<div id="hourly"></div><div class="legend"><span>0時</span><span>6時</span><span>12時</span><span>18時</span><span>23時</span></div>
+<input id="pickHour" aria-label="人数を見る時間帯" type="range" min="0" max="23">
+<div class="row"><small>日本時間 ・ 黄色は最多</small><b id="hourValue"></b></div></section>
+<section><div class="row"><h2>プレイヤー層</h2><small>直近7日</small></div>
+<div id="breakdown"></div><p class="muted" style="margin-top:16px">新規は期間中に作成されたアカウントです。複数のモードで遊んだ人は各モードに含みます。</p>
+<p id="statsAt" class="muted"></p></section></div>
+<section><h2>サーバーの利用状況</h2>
+<div class="row line"><span>ゲームのアカウント</span><b id="accounts"></b></div>
+<div class="row" style="margin-top:14px"><span>データベース</span><b id="db"></b></div>
+<meter id="meter" min="0" max="500" low="350" high="450" optimum="0"></meter>
+<p id="level" class="muted"></p>
+<div class="row line"><span>対戦の応答量の目安</span><b id="traffic"></b></div>
+<p class="muted">今の人数で1時間遊ぶ場合の推定です。月の残量は<a href="https://supabase.com/dashboard/project/nyqpidrtozxoloftqauj/settings/usage" target="_blank" rel="noopener noreferrer">SupabaseのUsage</a>で確認できます（契約者のみ）。</p>
+<details><summary>集計と自動切り替えの仕組み</summary>
+<p>対戦中と待機中は直近20秒に通信したアカウントが対象です。今日の対戦者は日本時間の0時以降に始まった対戦に参加した人です。端末の再登録などで1人が複数アカウントになることがあります。</p>
+<p id="since"></p><p>40人以上で節約、30人以下で通常に戻ります。対応版が約1分ごとに判定を確認します。料金プランは変わりません。</p>
+<p>応答量はローカル試験の毎秒251.6バイト／人で試算。認証・対戦以外の通信・圧縮等は含みません。DBは500MBに対する概算です。</p></details>
+</section>
+<section><details><summary>自分のパスワードを変更</summary>
+<form id="change" method="post" style="margin:0;padding:0;border:0">
+<label>新しいパスワード（12文字以上）<input type="password" autocomplete="new-password" required minlength="12" id="pw1"></label>
+<label>確認のためもう一度入力<input type="password" autocomplete="new-password" required minlength="12" id="pw2"></label>
+<button class="primary" id="savepw">変更してログアウト</button>
+<p role="status" id="pwstatus"></p></form></details></section>
+<footer>表示中は1分ごとに自動更新 ・ 日本時間</footer></div>
+</main>
+<script>'use strict';
+const $=id=>document.getElementById(id),put=(id,x)=>$(id).textContent=x;
+const url='https://nyqpidrtozxoloftqauj.supabase.co',apikey='sb_publishable_cxVbOtlIGFy1TKWTtSJcWg_jKttepec';
+let token='',seq=0,busy=false,timer;
+function note(msg=''){put('notice',msg);$('notice').hidden=!msg}
+function fmt(v){return new Date(v).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function analytics(a){
+ $('stats').hidden=!a;
+ if(!a)return;
+ const num=n=>n==null?'—':n.toLocaleString('ja-JP');
+ for(const k of ['dau','wau','mau'])put(k,num(a[k]));
+ const dl=a.dl;
+ put('downloads',num(dl?.total));put('recent',num(dl?.recent));
+ put('dlstatus',dl?.last?'最終取得日 '+dl.last+'（米国太平洋時間）'+(dl.missing?' ・ 未取得 '+dl.missing+'日分を除く暫定値':' ・ 前日分まで'):'公開後のAppleレポート待ちです。TestFlightは含みません。');
+ const peak=Math.max(...a.times),slider=$('pickHour');
+ if(!slider.oninput)slider.value=a.times.indexOf(peak);
+ slider.oninput=()=>put('hourValue',slider.value+'時台　'+num(a.times[slider.value])+'人');
+ slider.oninput();
+ $('hourly').replaceChildren(...a.times.map((n,h)=>{
+  const bar=document.createElement('i');bar.style.height=(100*n/(peak||1))+'%';
+  if(n===peak&&peak)bar.className='best';
+  bar.onclick=()=>{slider.value=h;slider.oninput()};return bar;
+ }));
+ const box=$('breakdown');box.replaceChildren();
+ function group(title,labels,values){
+  const heading=document.createElement('h3');heading.textContent=title;box.append(heading);
+  labels.forEach((label,i)=>{
+   const row=document.createElement('div'),v=document.createElement('b'),track=document.createElement('div'),fill=document.createElement('i');
+   row.className='row';track.className='track';v.textContent=num(values[i])+'人';
+   row.append(label,v);fill.style.width=(values[i]*100/(a.wau||1))+'%';track.append(fill);box.append(row,track);
+  });
+ }
+ group('登録時期',['新規','既存'],[a.new,a.wau-a.new]);
+ group('遊んだ日数',['1日','2〜4日','5〜7日'],a.days);
+ group('対戦モード',['フリー対戦','ランク戦','ルーム対戦'],a.modes);
+ put('statsAt','集計 '+fmt(a.measured)+' ・ 最大10分ごとに再集計');
+}
+function revenue(data={}){
+ const picker=$('period');
+ picker.onchange=()=>{
+  const box=$('reports');box.replaceChildren();
+  for(const [provider,name] of [['levelplay','広告収入（推定）'],['apple','アプリ内課金（受取見込）'],['spend','集客に使った広告費']]){
+   const r=data[provider+picker.value],card=document.createElement('div');
+   card.className='line';
+   const label=document.createElement('div'),value=document.createElement('b'),caption=document.createElement('small');
+   label.textContent=name;value.style.cssText='display:block;font-size:21px;overflow-wrap:anywhere';
+   value.textContent=r?Object.entries(r.amounts||{}).map(([code,amount])=>new Intl.NumberFormat('ja-JP',{style:'currency',currency:code,currencyDisplay:'code',maximumFractionDigits:4}).format(amount)).join(' / ')||'売上なし':'未取得';
+   caption.textContent=r?[r.latest+' まで',r.days+'/'+picker.value+'日分',r.impressions!=null?'表示 '+Number(r.impressions).toLocaleString('ja-JP')+' 回':''].filter(Boolean).join(' ・ '):provider==='spend'?'費用の登録待ち':'レポートの連携待ち';
+   card.append(label,value,caption);box.append(card);
+  }
+ };
+ picker.onchange();
+}
+function paint(d){
+ revenue(d.revenue);
+ analytics(d.analytics);
+ for(const k of ['online','waiting','peak','matches','players','accounts'])put(k,d[k].toLocaleString('ja-JP'));
+ put('mode',d.eco?'通信節約モード':'通常モード');$('mode').classList.toggle('eco',d.eco);
+ put('stamp',fmt(d.at)+' 時点');
+ put('since',fmt(d.since)+' から記録。観測できた人数の最大値です。グラフの薄い部分は未計測です。');
+ const mb=d.bytes/1e6;put('db',mb.toFixed(1)+' / 500 MB');$('meter').value=mb;
+ put('level',mb>=450?'90%以上です。使用状況を確認してください。':mb>=350?'70%以上です。増え方に注意してください。':'無料枠の約 '+(mb/5).toFixed(1)+'%');
+ put('traffic',(d.online*251.6*3600/1e6).toFixed(1)+' MB/h');
+ const top=Math.max(1,...d.hours);
+ $('bars').replaceChildren(...d.hours.map((n,i)=>{const bar=document.createElement('i');bar.style.height=(100*n/top)+'%';if(n===null)bar.className='missing';bar.title=(23-i)+'時間前 '+(n===null?'未計測':n+'人');return bar}));
+ $('login').hidden=true;$('panel').hidden=false;$('exit').hidden=false;
+}
+async function post(path,body,auth,method='POST'){
+ const headers={apikey,'Content-Type':'application/json'};
+ if(auth)headers.Authorization='Bearer '+auth;
+ const ctrl=new AbortController(),until=setTimeout(()=>ctrl.abort(),12000);
+ try{
+ const res=await fetch(url+path,{method,headers,body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});
+ if(!res.ok)throw res.status;
+ return res.status===204?null:await res.json();
+ }finally{clearTimeout(until)}
+}
+function leave(){
+ $('change').reset();put('pwstatus','');$('change').parentElement.open=false;
+ ++seq;clearInterval(timer);const old=token;token='';busy=false;note();
+ $('login').hidden=false;$('panel').hidden=true;$('exit').hidden=true;$('enter').disabled=false;$('refresh').disabled=false;$('login').reset();
+ if(old)post('/auth/v1/logout?scope=local',{},old).catch(()=>{});
+}
+async function update(){
+ if(!token||busy)return;
+ const ticket=seq;busy=true;$('refresh').disabled=true;
+ try{const data=await post('/rest/v1/rpc/kadoria_dashboard',{},token);
+ if(seq!==ticket)return;
+ paint(data);note();
+ }catch(e){
+ if(seq!==ticket)return;
+ if(e===401||e===403){leave();note('閲覧権限または有効期限を確認し、再ログインしてください。')}
+ else note('更新できませんでした。通信状況を確認してください。表示中の数値は前回取得時点のものです。');
+ }finally{if(seq===ticket){busy=false;$('refresh').disabled=false}}
+}
+$('login').onsubmit=async ev=>{
+ ev.preventDefault();note();const ticket=++seq;$('enter').disabled=true;
+ try{
+ const data=await post('/auth/v1/token?grant_type=password',{email:$('mail').value.trim(),password:$('pass').value});
+ if(ticket!==seq)return;
+ token=data.access_token;$('pass').value='';$('login').hidden=true;$('exit').hidden=false;
+ await update();if(seq!==ticket)return;
+ if($('panel').hidden){leave();note('集計を取得できません。時間をおいて再ログインしてください。');return}
+ timer=setInterval(()=>{if(!document.hidden)update()},60000);
+ }catch(e){if(seq===ticket)note(e===429?'少し待ってからお試しください。':'ログインできませんでした。入力内容と接続を確認してください。')}
+ finally{if(seq===ticket)$('enter').disabled=false}
+};
+$('change').onsubmit=async ev=>{
+ ev.preventDefault();
+ if(!token)return;
+ if($('pw1').value!==$('pw2').value){put('pwstatus','入力が一致しません。');return}
+ const ticket=seq;$('savepw').disabled=true;
+ try{
+ await post('/auth/v1/user',{password:$('pw1').value},token,'PUT');
+ if(ticket===seq){leave();note('変更しました。新しいパスワードでログインしてください。');window.scrollTo(0,0)}
+ }catch{if(ticket===seq)put('pwstatus','変更できませんでした。再ログイン後に別のパスワードでお試しください。')}
+ finally{$('savepw').disabled=false}
+};
+$('exit').onclick=leave;$('refresh').onclick=update;
+window.addEventListener('pagehide',leave);
+if(window.top!==window.self){document.body.replaceChildren();throw Error('frame')}
+</script></html>
