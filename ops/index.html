@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f7f4">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co https://rcbadwlxmcwymwgnirpu.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-WHAHWaVmWTLveJ8gYbIEXTiJP5KxmkOHhj1/stKiCrA='; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co https://rcbadwlxmcwymwgnirpu.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-YzTZ4NaI4UlsH1C0WSCVw9CdMLlnQgmkGine382cPqU='; form-action 'none'; base-uri 'none'">
 <title>カドリア｜運営ダッシュボード</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -271,7 +271,7 @@ function renderReview(){
  const shown=reports.filter(x=>tab==='open'?!x.done:tab==='paused'?x.suspended:x.done);
  if(!shown.length)q.append(node('p','該当する通報はありません。'));
  for(const r of shown){
- const card=node('article','','case'),bar=node('div','','opsButtons'),name=(r.name||'名前なし')+'　#'+r.player;
+ const card=node('article','','case'),bar=node('div','','opsButtons'),name=(r.cpu?'【CPU】':'')+(r.name||'名前なし')+(r.cpu?'':'　#'+r.player);
  card.append(node('small',r.reason==='suspension'?'利用停止中':fmt(r.at)+'　'+({name:'不適切な名前',conduct:'迷惑行為・嫌がらせ',cheating:'不正プレイの疑い',delay:'意図的な時間稼ぎ',other:'その他'}[r.reason]||'その他')),node('h3',name));
  if(r.details){
    const detail=node('p',r.details);
@@ -281,7 +281,7 @@ function renderReview(){
  if(r.snapshot && r.name!==r.snapshot)card.append(node('p','通報時の名前　'+r.snapshot));
  if(r.suspended)card.append(node('b','オンライン利用停止中','red'));
  if(r.last)card.append(node('small','直近の対応　'+labels[r.last]));
- for(const op of [...(!r.done?['rename','dismiss']:[]),r.suspended?'resume':'suspend']){
+ for(const op of r.cpu?(r.done?[]:['dismiss']):[...(!r.done?['rename','dismiss']:[]),r.suspended?'resume':'suspend']){
  const b=node('button',labels[op],op==='suspend'?'danger':'');b.type='button';
  b.onclick=()=>{
  if(operating||!token)return;
