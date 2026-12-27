@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f7f4">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-d9x53irO/GoWnFwEu+vilWW2NYPRs8CXg/b/y6SGHJ0='; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co https://rcbadwlxmcwymwgnirpu.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-8g+a/QlWy+A9yUsUJHbWTwJwzzBknmwKj03hn7Bwe+s='; form-action 'none'; base-uri 'none'">
 <title>カドリア｜運営ダッシュボード</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -58,6 +58,13 @@ a{color:#14675a}footer{text-align:center;margin-top:20px}
 #breakdown div.track{background:#eef4f2;border-radius:6px;margin-top:4px}
 #breakdown h3{font-size:13px;color:#54716e;margin:18px 0 0}
 #pickHour{width:100%;accent-color:#10685b;min-height:34px;margin:0;padding:0}
+#moderation{margin:18px 0;background:#fff;color:#192654;border-radius:18px;padding:16px;box-shadow:0 5px 24px #112b5314}
+#moderation select,#moderation button,#decision button{padding:10px 13px;min-height:44px;border-radius:12px;color:#263a76;background:#edf1ff;font-weight:700;border:0;font-size:14px}
+#moderation .case{border-top:1px solid #dadff0;padding:15px 0;overflow-wrap:anywhere}
+.case small,.case b{display:block;margin-bottom:6px}.case h3{margin:7px 0;font-size:18px}
+#moderation .danger,#decision #execute{background:#a32548;color:white}.opsButtons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#decision{width:min(380px,89vw);padding:24px;border:none;border-radius:20px;color:#192654;background:white;overflow-wrap:anywhere}#decision::backdrop{background:#121639aa}
+#queue{max-height:58vh;overflow:auto}#moderation .red{color:#a32548}
 </style>
 <div id="demo" hidden>見本画面 ・ すべて架空の数値です</div>
 <main>
@@ -71,6 +78,10 @@ a{color:#14675a}footer{text-align:center;margin-top:20px}
 <p class="muted">カドリア運営用のパスワードを入力してください。GoogleやAppleのパスワードは使いません。</p>
 </form>
 <div id="panel" hidden>
+<section id="moderation" hidden><div class="row"><h2>本番のプレイヤー通報</h2><strong id="unread"></strong></div>
+<div class="opsButtons"><select id="scope" aria-label="通報の状態"><option value="open">未対応</option><option value="paused">利用停止中</option><option value="done">対応済み</option></select><button id="loadReports">再読み込み</button></div>
+<p role="status" id="reviewStatus"></p><div id="queue"></div></section>
+<dialog id="decision"><h2 id="who"></h2><p id="what"></p><div class="opsButtons"><button id="abort" autofocus>やめる</button><button id="execute"></button></div></dialog>
 <div class="actions"><div><h1>対戦のようす</h1><small id="stamp"></small></div><button id="refresh">↻ 更新</button></div>
 <section class="hero">
 <div class="row"><h2>オンライン対戦中</h2><span class="pill" id="mode"></span></div>
@@ -201,6 +212,7 @@ async function post(path,body,auth,method='POST'){
  }finally{clearTimeout(until)}
 }
 function leave(){
+ resetReview();
  $('change').reset();put('pwstatus','');$('change').parentElement.open=false;
  ++seq;clearInterval(timer);const old=token;token='';busy=false;note();
  $('login').hidden=false;$('panel').hidden=true;$('exit').hidden=true;$('enter').disabled=false;$('refresh').disabled=false;$('login').reset();
@@ -211,7 +223,7 @@ async function update(){
  const ticket=seq;busy=true;$('refresh').disabled=true;
  try{const data=await post('/rest/v1/rpc/kadoria_dashboard',{},token);
  if(seq!==ticket)return;
- paint(data);note();
+ paint(data);note();if(!$("decision").open) await review();
  }catch(e){
  if(seq!==ticket)return;
  if(e===401||e===403){leave();note('閲覧権限または有効期限を確認し、再ログインしてください。')}
@@ -244,4 +256,58 @@ $('change').onsubmit=async ev=>{
 $('exit').onclick=leave;$('refresh').onclick=update;
 window.addEventListener('pagehide',leave);
 if(window.top!==window.self){document.body.replaceChildren();throw Error('frame')}
+
+let reports=[],pending,operating=false;
+const labels={rename:'名前を強制変更',suspend:'オンライン利用停止',resume:'停止を解除',dismiss:'対応不要'};
+function resetReview(){
+ reports=[];pending=null;$('queue').replaceChildren();$('moderation').hidden=true;$('decision').close();
+}
+function node(tag,text,cls=''){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;return el;
+}
+function renderReview(){
+ const q=$('queue'),tab=$('scope').value;q.replaceChildren();
+ put('unread',reports.filter(x=>!x.done).length+' 件未対応');
+ const shown=reports.filter(x=>tab==='open'?!x.done:tab==='paused'?x.suspended:x.done);
+ if(!shown.length)q.append(node('p','該当する通報はありません。'));
+ for(const r of shown){
+ const card=node('article','','case'),bar=node('div','','opsButtons'),name=(r.name||'名前なし')+'　#'+r.player;
+ card.append(node('small',r.reason==='suspension'?'利用停止中':fmt(r.at)+'　'+(r.reason==='name'?'不適切な名前':'迷惑行為')),node('h3',name));
+ if(r.snapshot && r.name!==r.snapshot)card.append(node('p','通報時の名前　'+r.snapshot));
+ if(r.suspended)card.append(node('b','オンライン利用停止中','red'));
+ if(r.last)card.append(node('small','直近の対応　'+labels[r.last]));
+ for(const op of [...(!r.done?['rename','dismiss']:[]),r.suspended?'resume':'suspend']){
+ const b=node('button',labels[op],op==='suspend'?'danger':'');b.type='button';
+ b.onclick=()=>{
+ if(operating||!token)return;
+ pending={p_action:op,p_ref:r.ref,p_rev:r.rev};
+ put('who','【本番】'+name);
+ put('what',({rename:'名前を「カドリ＋英数字6文字」に変更します。元の名前には戻せません。',suspend:'解除するまでオンライン対戦などの利用を停止します。セーブは削除しません。',resume:'オンライン機能を再び利用できるようにします。',dismiss:'この通報を対応済みにします。プレイヤーへの制限はありません。'})[op]);
+ put('execute',labels[op]);$('decision').showModal();
+ };bar.append(b);
+ }
+ card.append(bar);q.append(card);
+ }
+}
+async function review(args={p_action:'list'}){
+ if(!token||operating)return;
+ const id=seq;operating=true;$('loadReports').disabled=true;
+ try{
+ const resp=await fetch('https://rcbadwlxmcwymwgnirpu.supabase.co/functions/v1/production-review',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)});
+ if(!resp.ok)throw resp.status;
+ const data=await resp.json();
+ if(id!==seq)return;
+ reports=data.items;$('moderation').hidden=false;
+ put('reviewStatus',args.p_action==='list'?'':'対応を記録しました');
+ }catch(e){
+ if(id!==seq)return;
+ if(e===401||e===403){resetReview();note('本番の通報を確認できません。権限とログインをご確認ください。');return}
+ $('moderation').hidden=false;reports=[];
+ put('reviewStatus','処理結果を確認できません。再読み込みしてください。');
+ }finally{operating=false;$('loadReports').disabled=false;if(seq===id)renderReview()}
+}
+$('scope').onchange=renderReview;
+$('loadReports').onclick=()=>review();
+$('abort').onclick=()=>$('decision').close();
+$('execute').onclick=()=>{const item=pending;pending=null;$('decision').close();if(item)review(item)};
 </script></html>
