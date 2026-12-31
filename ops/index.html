@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f7f4">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co https://rcbadwlxmcwymwgnirpu.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-YzTZ4NaI4UlsH1C0WSCVw9CdMLlnQgmkGine382cPqU='; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co https://rcbadwlxmcwymwgnirpu.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-G7icuxiqaCo29+O+acyZOn1ZXc1VrOCpgqWtlhlgKFE='; form-action 'none'; base-uri 'none'">
 <title>カドリア｜運営ダッシュボード</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -82,7 +82,7 @@ a{color:#14675a}footer{text-align:center;margin-top:20px}
 <div class="opsButtons"><select id="scope" aria-label="通報の状態"><option value="open">未対応</option><option value="paused">利用停止中</option><option value="done">対応済み</option></select><button id="loadReports">再読み込み</button></div>
 <p role="status" id="reviewStatus"></p><div id="queue"></div></section>
 <dialog id="decision"><h2 id="who"></h2><p id="what"></p><div class="opsButtons"><button id="abort" autofocus>やめる</button><button id="execute"></button></div></dialog>
-<div class="actions"><div><h1>対戦のようす</h1><small id="stamp"></small></div><button id="refresh">↻ 更新</button></div>
+<div class="actions"><div><h1>本番の利用状況</h1><small id="stamp"></small></div><button id="refresh">↻ 更新</button></div>
 <section class="hero">
 <div class="row"><h2>オンライン対戦中</h2><span class="pill" id="mode"></span></div>
 <div><b class="big" id="online"></b>人</div>
@@ -120,7 +120,7 @@ a{color:#14675a}footer{text-align:center;margin-top:20px}
 <meter id="meter" min="0" max="500" low="350" high="450" optimum="0"></meter>
 <p id="level" class="muted"></p>
 <div class="row line"><span>対戦の応答量の目安</span><b id="traffic"></b></div>
-<p class="muted">今の人数で1時間遊ぶ場合の推定です。月の残量は<a href="https://supabase.com/dashboard/project/nyqpidrtozxoloftqauj/settings/usage" target="_blank" rel="noopener noreferrer">SupabaseのUsage</a>で確認できます（契約者のみ）。</p>
+<p class="muted">今の人数で1時間遊ぶ場合の推定です。月の残量は<a href="https://supabase.com/dashboard/project/rcbadwlxmcwymwgnirpu/settings/usage" target="_blank" rel="noopener noreferrer">SupabaseのUsage</a>で確認できます（契約者のみ）。</p>
 <details><summary>集計と自動切り替えの仕組み</summary>
 <p>対戦中と待機中は直近20秒に通信したアカウントが対象です。今日の対戦者は日本時間の0時以降に始まった対戦に参加した人です。端末の再登録などで1人が複数アカウントになることがあります。</p>
 <p id="since"></p><p>40人以上で節約、30人以下で通常に戻ります。対応版が約1分ごとに判定を確認します。料金プランは変わりません。</p>
@@ -181,7 +181,7 @@ function revenue(data={}){
    const label=document.createElement('div'),value=document.createElement('b'),caption=document.createElement('small');
    label.textContent=name;value.style.cssText='display:block;font-size:21px;overflow-wrap:anywhere';
    value.textContent=r?Object.entries(r.amounts||{}).map(([code,amount])=>new Intl.NumberFormat('ja-JP',{style:'currency',currency:code,currencyDisplay:'code',maximumFractionDigits:4}).format(amount)).join(' / ')||'売上なし':'未取得';
-   caption.textContent=r?[r.latest+' まで',r.days+'/'+picker.value+'日分',r.impressions!=null?'表示 '+Number(r.impressions).toLocaleString('ja-JP')+' 回':''].filter(Boolean).join(' ・ '):provider==='spend'?'費用の登録待ち':'レポートの連携待ち';
+   caption.textContent=r?[r.latest+' まで',r.days+'/'+picker.value+'日分',r.impressions!=null?'表示 '+Number(r.impressions).toLocaleString('ja-JP')+' 回':''].filter(Boolean).join(' ・ '):provider==='spend'?'費用の登録待ち':provider==='apple'?'Appleの日次レポート待ち（TestFlight除外）':'レポートの連携待ち';
    card.append(label,value,caption);box.append(card);
   }
  };
@@ -221,7 +221,12 @@ function leave(){
 async function update(){
  if(!token||busy)return;
  const ticket=seq;busy=true;$('refresh').disabled=true;
- try{const data=await post('/rest/v1/rpc/kadoria_dashboard',{},token);
+ try{const [resp,ads]=await Promise.all([
+ fetch('https://rcbadwlxmcwymwgnirpu.supabase.co/functions/v1/production-stats',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)}),
+ post('/rest/v1/rpc/kadoria_dashboard',{},token).catch(()=>null)]);
+ if(!resp.ok)throw resp.status;
+ const data=await resp.json();
+ for(const [k,v] of Object.entries(ads?.revenue||{}))if(/^(levelplay|spend)(7|30)$/.test(k))data.revenue[k]=v;
  if(seq!==ticket)return;
  paint(data);note();if(!$("decision").open) await review();
  }catch(e){
