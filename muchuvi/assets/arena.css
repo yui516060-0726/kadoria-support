@@ -1,0 +1,175 @@
+@font-face{font-family:KadoriaRound;src:url(rounded-Bold.woff2) format('woff2');font-weight:500 700;font-display:swap}
+@font-face{font-family:KadoriaRound;src:url(rounded-ExtraBold.woff2) format('woff2');font-weight:701 1000;font-display:swap}
+html[lang=ja] :is(#try,#duel) :is(h2,h3,button,.action){font-weight:800}
+#try,#duel{font-family:KadoriaRound,sans-serif;font-weight:700;position:relative;isolation:isolate;color:#fff;padding:calc(18% + 26px) 6% calc(12% + 15px);background:none;border-radius:32px;gap:4%;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);--frame:url(arena-night-frame.webp);--accent:#b8c5ff;--deep:#040b2f}
+#duel{--frame:url(arena-day-frame.webp);--accent:#97eeff;--deep:#071735;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr)}
+#try:before,#duel:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-image:var(--frame) 242 48 172 fill / 0;border-image-width:21% 5% 15%;border-radius:inherit;clip-path:inset(0 round 32px)}
+#try:before{border-image-width:22% 4.8% 15%}
+#try h2,#duel h2{font-size:clamp(28px,3.1vw,48px);font-weight:900;line-height:1.32;margin:12px 0;color:white;text-shadow:0 3px 0 #352078}
+#try p,#duel p{font-size:clamp(15px,1.3vw,19px);line-height:1.65;margin:10px 0 18px;color:#edf2ff;text-wrap:pretty}
+#try .tag,#duel .tag{color:var(--accent);font-family:inherit;letter-spacing:.1em}
+#try .tag:before,#duel .tag:before{background:var(--accent)}
+#try .talk{gap:10px;margin-top:28px}
+#try .talk .pal{width:26%}
+#try .talk strong{padding:12px;font-size:15px}
+#try #today,#try #levels button{color:white;border:1px solid #899dff73;background:#2b3470;box-shadow:inset 0 2px #ffffff21,0 3px #070924;line-height:1.3}
+#try #today{padding:10px 18px;border-radius:14px;margin-bottom:14px}
+#try #levels button{width:clamp(33px,3vw,46px);height:clamp(35px,3vw,46px)}
+#try #levels .passed{color:#6cffca}
+#try #levels [aria-pressed=true],#try #today[aria-pressed=true]{background:linear-gradient(#fff595,#ffb91c);color:#462300;border-color:#fff9ba;box-shadow:0 3px #b86400}
+#try #dailyStats{color:#ffdf86}
+#try .console:not(.expanded),#duel .matchBox{width:min(100%,max(465px,100dvh - 236px));max-width:640px;border-radius:24px;justify-self:center;background:transparent;padding:0;box-shadow:none}
+#try .console.expanded{background:#090d34;padding:10px 12px}
+#try .rack{padding:7px 10px;gap:6px;margin:0 0 11px;background:linear-gradient(125deg,#313878,#151943);box-shadow:inset 0 1px #939fe880,0 3px 10px #0002;border-radius:18px}
+#number{font-size:clamp(14px,1.35vw,19px);font-weight:900;display:flex;align-items:center;gap:4px;color:#ffe7a7;line-height:1.25;white-space:pre}
+#number:before{content:"";width:1.55em;height:1.55em;background:url(prize.webp) center/contain no-repeat}
+#try #shape{--unit:clamp(14px,1.45vw,21px);grid-template:repeat(3,var(--unit))/repeat(3,var(--unit));gap:1px}
+.coming{display:flex;align-items:center;gap:9px}
+.coming small{font-size:11px;color:#c1c8f8;letter-spacing:.1em}
+#try #queue{opacity:1;gap:6px}
+#try #queue div{gap:1px}
+#try #board,#duel #arenaGrid{padding:clamp(5px,.58vw,10px);gap:clamp(2px,.24vw,4px);border-radius:4%;background:#05092b;border:2px solid #9a97ff;box-shadow:0 0 0 3px #4d4498,0 5px 0 3px #221e63,inset 0 0 15px #010318,0 8px 23px #0006}
+#duel #arenaGrid{background:#05132e;border-color:#8fcaff;box-shadow:0 0 0 3px #3260ad,0 5px 0 3px #132955,inset 0 0 15px #010318,0 8px 23px #0006}
+/* Match the game's 0.9-cell inset and full-size placed sprites. */
+#try #board,#duel #arenaGrid{gap:0}
+#try #board button,#duel #arenaGrid button{position:relative;border-radius:19%;background:#1e2652;box-shadow:none;opacity:1;scale:.9}
+#try #board button[data-alt],#duel #arenaGrid button[data-alt]{background:#212a59}
+#try #board .tile,#try #board .rock,#try .rack .tile,#duel #hand i,#duel #arenaGrid .mine,#duel #arenaGrid .theirs{scale:1;border-radius:0;background:transparent var(--cell) center/100% 100% no-repeat;box-shadow:none}
+#try #board .tile{--cell:url(cell-puzzle.webp)}
+#try #board .rock{--cell:url(cell-obstacle.webp)}
+#try #board .rock:after{content:none}
+#try .rack .tile,#duel #hand i{--cell:url(cell-tray.webp)}
+#duel #arenaGrid .mine{--cell:url(cell-tangerine.webp)}
+#duel #arenaGrid .theirs{--cell:url(cell-aqua.webp)}
+#try #shape,#try #queue div,#duel #hand button{gap:0}
+#try #board .star:before,#duel #arenaGrid .baseStar:before{content:"";position:absolute;inset:8%;background:url(prize.webp) center/contain no-repeat;filter:drop-shadow(0 0 6px #ffbf4266);pointer-events:none}
+#duel #arenaGrid .baseStar:nth-child(8):before{filter:hue-rotate(125deg) drop-shadow(0 0 5px #28e7ff80)}
+#try #board .tile.star:before{inset:18%;filter:drop-shadow(0 2px 1px #a53a09)}
+#try #board .lit,#try #board .ghost,#duel #arenaGrid .testMove{background:transparent url(cell-ghost.webp) center/100% 100% no-repeat;scale:1;outline:2px solid #ffdb9a;outline-offset:-2px;color:white;animation:none}
+#try #board .lit:before{opacity:.38}
+#duel #arenaGrid .legalMove:empty:after{background:white;box-shadow:0 0 8px #92d7ff}
+#duel #arenaGrid .baseStar:after{display:none}
+#duel #arenaGrid .legalMove:hover{background:#555890}
+#try #note,#duel #matchNote{font:800 clamp(14px,1.26vw,18px)/1.45 KadoriaRound,sans-serif;margin:18px 0 8px;color:#fff}
+#try .tools,#duel .duelTools{gap:7px;margin:10px 0 0}
+#try .tools button,#try #turn,#duel .duelTools button,#try #next{background:transparent url(key-navy.webp) center/100% 100% no-repeat;border-radius:0;box-shadow:none;color:#fff;padding:0 4px 4px;min-height:clamp(44px,3.9vw,58px);line-height:1.25;font-size:clamp(14px,1.2vw,18px);font-weight:900;text-shadow:0 1px 3px #150852;flex:1}
+#try #turn,#duel #rotatePiece,#duel #flipPiece{background-image:url(key-lavender.webp);color:#251457;text-shadow:0 1px #ffffff69}
+#try #turn{flex:none;width:21%}
+#try #hint,#duel #confirmMove,#try #next{background-image:url(key-gold.webp);color:#471d00;text-shadow:0 1px #ffffff69}
+#duel #confirmMove{flex:2}
+#try #next{padding:0 30px 5px}
+#try .tools button:enabled:active,#duel .duelTools button:enabled:active,#try #turn:enabled:active{translate:0 2px}
+#try .mix,#duel .duelSound{justify-content:center;gap:10px}
+#duel .duelSound{justify-content:start;position:static}
+#try .mix button,#duel .duelSound button{color:#e5edff;background:#abbfff18;border:1px solid #b0bfff52;font:800 13px/1.4 KadoriaRound,sans-serif;padding:6px 13px;border-radius:18px}
+#try .mix [aria-pressed=true],#duel .duelSound [aria-pressed=true]{background:#8ef3dc;color:#122559}
+#duelScore{gap:4px;margin:20px 0 12px}
+#duelScore span{display:flex;align-items:center;gap:6px;background:linear-gradient(105deg,#73311f,#b45018);border:1px solid #ffa051;border-radius:15px;flex:1;padding:4px 8px;line-height:1.1;font-size:clamp(14px,1.3vw,18px)}
+#duelScore img{height:clamp(36px,3.5vw,52px);margin:0;filter:drop-shadow(0 2px 2px #0004)}
+#duelScore span:last-child{flex-direction:row-reverse;background:linear-gradient(105deg,#006172,#074052);border-color:#4bedd6}
+#duelScore em{color:#ffdb67;font:900 italic 21px Arial;margin:0 3px}
+#duelScore b,#duelScore #botPoints{background:none;margin-left:auto;padding:0 4px;font-size:clamp(22px,2vw,32px)}
+#duelScore #botPoints{margin:0 auto 0 0}
+#duel #hand{gap:7px}
+#duel #hand button{background:linear-gradient(#263c6d,#162449);box-shadow:inset 0 1px #6882ad,inset 0 -3px #090e28;gap:0;aspect-ratio:auto;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));padding:0;align-content:center;justify-content:center}
+#duel #hand button[aria-pressed=true]{background:linear-gradient(#684421,#39253b);outline:2px solid #ffdc69;box-shadow:inset 0 0 12px #f69131ab}
+
+#duel #hand i{width:100%;height:100%}
+#duel .origin:after,#try .pivot:after{width:38%;height:auto;aspect-ratio:1;box-shadow:0 1px 2px #913000ac}
+.adventure{container-type:inline-size}
+#try,#duel{width:100%;max-width:none;padding:calc(24cqw + 16px) 6% calc(17cqw + 16px)}
+#try:before,#duel:before{border-image-width:27cqw 5% 18cqw}
+#duel #hand{container-type:size;width:100%;aspect-ratio:2.35;grid-template-rows:repeat(2,1fr);min-height:0}
+#duel #hand button{container-type:normal;grid-template:repeat(3,12cqh)/repeat(3,12cqh)}
+@media(max-width:719px){
+ #try,#duel{width:100%;grid-template-columns:minmax(0,1fr);gap:16px;padding:26cqw 7% 19cqw}
+ #try .coach{padding:0}
+ #try h2,#duel h2{font-size:clamp(22px,4vw,32px);margin:0}
+ #try .tag,#duel .tag{display:none}
+ #try p,#duel p{font-size:15px;margin:5px 0 10px}
+ #try #levels{display:inline-flex;vertical-align:middle;gap:4px}
+ #try #today{margin:0 6px 0 0;font-size:14px;padding:7px 10px;vertical-align:middle}
+ #duel .duelInfo{position:relative}
+ #duel .duelSound{position:absolute;right:0;top:0;gap:4px}
+ #duel .duelSound button{font-size:12px;padding:5px 9px}
+ #duelScore{margin:8px 0}
+ #duel #hand{aspect-ratio:3.05}
+ #duel #arenaGrid,#try #board{border-width:1px}
+ #duel .matchBox{max-width:none}
+ #try .console:not(.expanded){max-width:none}
+ #duel .duelTools button,#try .tools button{font-size:15px}
+ #duel .duelTools,#try .tools{gap:5px}
+}
+@media(max-width:580px){
+ #try,#duel{padding:26cqw 6.3% 20cqw}
+ #try:before,#duel:before{clip-path:inset(0 round 20px)}
+ #try .rack{padding:5px 6px;gap:4px}
+ #try #shape{--unit:13px}
+ #try #queue div{grid-template:repeat(3,8px)/repeat(3,8px)}
+ .coming{display:grid;gap:0;text-align:center;line-height:1.2}
+ .coming small{font-size:9px}
+ #try #turn{min-height:37px;font-size:13px}
+ #try #today{font-size:12px;padding:6px 8px}
+ #try #levels button{width:29px;height:32px;border-radius:9px;font-size:14px}
+ #try p,#duel p{font-size:14px}
+ #duel #hand{gap:5px;aspect-ratio:2.95}
+ #duel #hand button{border-radius:11px}
+ #duelScore img{height:30px}
+ #duelScore span{padding:4px;gap:3px}
+ #duelScore em{font-size:16px}
+ #duel .duelTools button,#try .tools button{font-size:13px;min-height:40px}
+ #duel .duelSound button{font-size:11px;padding:5px 6px}
+ #try #note,#duel #matchNote{margin:13px 0 6px;font-size:14px}
+ #try .mix button{font-size:12px}
+ #number{font-size:13px}
+}
+@media(max-width:365px){
+ #duel .duelSound{position:static}
+ #try #today{margin-bottom:6px}
+ #duel h2,#try h2{font-size:21px}
+ #try .tools button{font-size:12px}
+ #duelScore span{font-size:12px}
+}
+
+
+body.playing #try{z-index:110}
+body.playing .adventure{position:relative;z-index:110}
+#try .console.expanded{width:min(100vw,max(315px,calc(100dvh - 224px)))}
+#duel #arenaGrid .testMove.baseStar:before{opacity:.45}
+#try #board button:enabled:hover{filter:brightness(1.13)}
+@media(min-width:720px) and (max-width:950px){
+ #try .coach{padding:0}
+ #try h2,#duel h2{font-size:25px}
+ #try .talk{display:flex}
+ #try .talk strong{font-size:13px}
+ #try .rack{gap:2px;padding:4px}
+ #try .coming{display:grid;gap:0;text-align:center}
+ #try #queue div{grid-template:repeat(3,7px)/repeat(3,7px)}
+ #duelScore img{height:29px}
+ #duelScore span{padding:3px 5px;font-size:12px;gap:3px}
+ #duelScore em{font-size:16px;margin:0}
+ #duel .duelSound{position:static;gap:4px}
+ #duel .duelSound button{padding:6px 9px}
+ #try .tools button,#duel .duelTools button{font-size:13px}
+ #duel #hand{aspect-ratio:1.95}
+ #duel .duelTools{gap:4px}
+}
+@media(max-width:719px){
+ #try .console:not(.expanded),#duel .matchBox{width:100%}
+ #try .talk{display:none}
+ #try .coach h2,#duel h2{margin-bottom:6px}
+}
+@media(max-width:450px){html[lang=en] #duel .duelSound{position:static}}
+@media(max-width:390px){#try #today{margin-bottom:6px}#try .tools button{font-size:12px}}
+
+@media(min-width:720px) and (max-width:990px){#try .tag{font-size:11px;letter-spacing:.02em;gap:5px}#try .tag:before{width:13px}}
+#try .coach p,#duel p{text-wrap:balance}
+
+#duel #hand button{touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+#duel #hand button.lifting{cursor:grabbing}
+#duel #hand .lifting i{opacity:.36}
+.heldPiece{position:fixed;left:0;top:0;z-index:120;pointer-events:none;filter:drop-shadow(0 4px 5px #10092866)}
+.heldPiece i{position:absolute;width:100%;height:100%;background:url(cell-tangerine.webp) center/contain no-repeat}
+.heldPiece i:first-child:after{content:'';position:absolute;inset:38%;border-radius:50%;background:#fff}
+#duel #arenaGrid .dropTarget{outline:2px solid #fff0ad;outline-offset:0;background:#ffb64f;scale:1}
+#duel #arenaGrid .dropTarget:before,#duel #arenaGrid .dropTarget:after{display:none}

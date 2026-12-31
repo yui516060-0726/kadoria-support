@@ -1,0 +1,43 @@
+#nav{gap:clamp(3px,1.2vw,20px)}
+#nav a{display:block;position:relative;white-space:nowrap;line-height:1.45;padding:0;margin-top:21px}
+.peek-label{display:block;position:relative;padding:6px 13px;border-radius:22px}
+[data-friend=kadori]{--tint:#ffebcb;--ink:#8d4000}
+[data-friend=cat]{--tint:#d2f8ef;--ink:#056450}
+[data-friend=bear]{--tint:#eae2ff;--ink:#5a3594}
+[data-friend=bunny]{--tint:#ffe1ec;--ink:#a82758}
+.peek-frame{display:block;pointer-events:none;position:absolute;bottom:100%;left:50%;translate:-50% 0;width:58px;height:37px;overflow:hidden}
+.peek-frame img{display:block;width:100%;height:auto;position:absolute;left:1.5%;top:100%;transition:transform .25s ease-out}
+#nav a:is([aria-current],:focus-visible,:active) .peek-label{background:var(--tint);color:var(--ink)}
+#nav a:is([aria-current],:focus-visible,:active) .peek-frame img{transform:translateY(-69%)}
+#nav a[aria-current] .peek-frame img{animation:peek-up .43s ease-out}
+#nav .peek-frame{bottom:calc(100% - 2px)}
+@keyframes peek-up{0%{transform:translateY(0)}72%{transform:translateY(-73%)}100%{transform:translateY(-69%)}}
+@media(hover:hover){
+ #nav a:hover .peek-frame img{transform:translateY(-69%)}
+ #nav a:hover .peek-label{background:var(--tint);color:var(--ink)}
+}
+.peek-ledge{position:relative}
+.peek-guest{position:absolute;bottom:100%;translate:-50% 0;display:block;width:68px;height:44px;padding:0;z-index:1}
+.peek-guest .peek-frame{width:100%;height:100%;bottom:0}
+.peek-guest .peek-frame img{transform:translateY(-38%)}
+.peek-guest[data-friend=bunny] img{transform:translateY(-30%)}
+.peek-guest[aria-pressed=true] img,.peek-guest:focus-visible img{transform:translateY(-71%)}
+.peek-guest[aria-pressed=true]:after{content:'♥';position:absolute;right:-4px;top:-5px;color:#df3571;font:900 18px system-ui;rotate:15deg}
+@media(hover:hover){.peek-guest:hover img{transform:translateY(-71%)}}
+.game.peek-ledge{margin-top:52px}
+.text h2.peek-ledge{margin-top:55px}
+#book.peek-ledge,#journey.peek-ledge,#quiz.peek-ledge{margin-top:60px}
+footer.peek-ledge{margin-top:32px}
+@media(max-width:1080px){
+ #nav{gap:5px;font-size:14px}
+ .peek-label{padding:6px 9px}
+}
+@media(max-width:800px){
+ .game .peek-guest{left:73%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .peek-frame img,#nav a[aria-current] .peek-frame img{animation:none;transition:none}
+}
+#nav .peek-frame{width:49px;height:39px}
+.peek-guest .peek-frame{height:54px}
+@media(max-width:800px){#nav .peek-frame{width:44px;height:34px}}

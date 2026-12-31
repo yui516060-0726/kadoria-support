@@ -1,0 +1,138 @@
+/* Main links and dedicated collection */
+header .bar{width:min(96%,1440px);gap:clamp(10px,1.5vw,26px)}
+@media(min-width:700px){
+ #nav{flex:1;margin-left:0;justify-content:space-evenly;gap:0}
+ header .lang{flex:none}
+}
+#nav .peek-label{padding-inline:clamp(7px,.88vw,15px)}
+.library #book h1{font-size:clamp(28px,3vw,48px);margin:12px 0}
+.findLink,.ruleLink{display:inline-block;font-weight:800;text-underline-offset:4px;font-size:15px;margin-bottom:14px}
+#try .ruleLink{display:block;width:fit-content;margin-bottom:16px}
+.ruleLink{color:#aaedff}
+#duel .ruleLink{margin-bottom:8px}
+#try #pickUp{display:grid;place-items:center;min-width:52px;min-height:48px;border:1px solid #bbbdff6b;border-radius:12px;background:#0f133e;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#try #pickUp.lifting{opacity:.55;cursor:grabbing}
+#try #board .canDrop:not(.lit){outline:2px dashed #ffeeb9;outline-offset:-3px}
+#try #board .dropHere{outline:2px solid #ffdd71;scale:1}
+.heldPiece.starHeld i{background-image:url(cell-puzzle.webp)}
+@media(min-width:700px) and (max-width:1060px){
+ header .brand{width:140px}
+ header .bar{gap:6px;width:98%}
+ #nav{font-size:clamp(13px,1.48vw,15px)}
+ #nav .peek-label{padding-inline:clamp(6px,calc(1.6vw - 7px),10px)}
+ header .bar .lang{font-size:13px;padding:7px 10px}
+}
+@media(max-width:800px){
+ header #nav{position:static;display:flex;padding:0;box-shadow:none;align-items:center}
+ header #nav a{flex:none;padding:0;margin-top:22px}
+ header .bar{height:80px}
+ header .brand{width:clamp(108px,16vw,128px)}
+ header .bar .lang{gap:5px;padding:7px 9px}
+}
+@media(max-width:699px){
+ header .bar{width:100%;height:auto;flex-wrap:wrap;gap:0;padding-top:10px}
+ header .brand{margin-left:4%;width:130px}
+ header .bar .lang{margin-right:4%}
+ header #nav{order:3;width:100%;overflow-x:auto;overscroll-behavior-x:contain;gap:2px;justify-content:safe space-evenly;padding:0 6px 7px;font-size:14px;scrollbar-width:thin;scrollbar-color:#cbdee6 transparent}
+ header #nav a{margin-top:31px}
+ header #nav .peek-label{padding:7px 9px}
+}
+@media(max-width:719px){
+ #try .coach{position:relative}
+ #try .ruleLink{position:absolute;top:4px;right:0;font-size:13px}
+ #duel .ruleLink{font-size:13px}
+ #try #pickUp{min-width:46px;min-height:44px}
+}
+/* Rules */
+.how{width:min(92%,1060px);padding:36px 0 70px;color:#142854}
+.how h1,.how h2,.how h3,.countDuel{font-family:KadoriaRound,sans-serif;letter-spacing:0}
+.how h1{font-size:clamp(28px,4vw,50px);margin:16px 0 8px}
+.how h2{font-size:clamp(23px,3vw,34px);margin:8px 0 12px;line-height:1.4}
+.how p{margin:0;font-size:clamp(15px,1.5vw,18px);font-weight:600;line-height:1.7;text-wrap:pretty}
+.ruleIntro,.countRules{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:5%;padding:4% 6%;border-radius:30px;background:linear-gradient(118deg,#d9fff4,#d4ecff)}
+.ruleIntro img{width:100%;max-height:175px;object-fit:contain;filter:drop-shadow(0 9px 6px #0d436929)}
+.how>section{margin-top:44px}
+.diagrams{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.diagrams article{display:flex;flex-direction:column;align-items:center;padding:22px 12px;background:#f0f6fb;border:1px solid #dbe7f4;border-radius:24px;text-align:center}
+.diagrams h3{margin:10px 0 0;font-size:clamp(17px,1.8vw,22px)}
+.diagrams b{color:#008264;font-size:1.22em}
+.diagrams article:nth-child(2) b{color:#cc2857}
+.diagrams p{font-size:15px}
+.form{display:grid;width:max-content;grid-template-columns:repeat(var(--across),var(--unit,23px))}
+.form i{aspect-ratio:1;background:center/contain no-repeat}
+.form .orange,.form .newTile{background-image:url(cell-tangerine.webp)}
+.form .aqua{background-image:url(cell-aqua.webp)}
+.form.diagram{--unit:clamp(25px,3.2vw,38px);background:#0c1236;padding:8px;border-radius:17px;box-shadow:0 4px #5650a4}
+.diagram .blank{background:#232d5b;border-radius:18%;scale:.89}
+.diagram .newTile{outline:2px solid #ffe786;outline-offset:-2px;border-radius:19%}
+.countRules{color:white;background:linear-gradient(120deg,#302875,#131844);grid-template-columns:1fr 1fr}
+.countDuel{display:grid;gap:10px;text-align:center}
+.countDuel>div{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;background:#070f35;border-radius:17px}
+.countDuel img{width:54px}
+.countDuel strong{color:#ffdf78}
+.pieceList{margin-top:24px;background:#10153d;border-radius:26px;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:24px}
+.pieceGroup h3{margin:0 0 10px;font-size:17px}
+.pieceGroup small{color:#abbff8}
+.pieceGroup>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px}
+.pieceGroup:nth-child(4),.pieceGroup:nth-child(5){grid-column:1/-1}
+.pieceGroup:nth-child(3){grid-column:span 2}
+.pieceGroup:nth-child(5)>div{grid-template-columns:repeat(6,1fr)}
+.pieceGroup button{display:grid;place-items:center;min-height:96px;padding:5px;background:#222e5c;border-radius:15px;box-shadow:inset 0 1px #909fee54}
+.pieceGroup button:hover{background:#36447e}
+.pieceGroup .form{--unit:clamp(13px,1.7vw,19px)}
+@media(prefers-reduced-motion:no-preference){.pieceGroup .form{transition:rotate .2s}}
+.tryRules{text-align:center}
+.tryRules .playlinks{justify-content:center;margin-top:18px}
+@media(max-width:780px){
+ .how{padding-top:16px}
+ .ruleIntro,.countRules{grid-template-columns:1fr;padding:24px;gap:18px}
+ .ruleIntro img{max-height:104px}
+ .how>section{margin-top:28px}
+ .diagrams{grid-template-columns:1fr;gap:10px}
+ .diagrams article{display:grid;grid-template-columns:auto 1fr;gap:0 15px;text-align:left;padding:12px}
+ .form.diagram{--unit:clamp(16px,4vw,22px);grid-row:span 2}
+ .diagrams h3{align-self:end;margin:0}
+ .diagrams h3:only-of-type:last-child{grid-row:span 2;align-self:center;font-size:clamp(14px,4vw,18px)}
+ .diagrams p{align-self:start;font-size:14px}
+ .pieceList{grid-template-columns:1fr 1fr;padding:14px;gap:14px}
+ .pieceGroup:nth-child(5)>div,.pieceGroup:nth-child(4)>div{grid-template-columns:repeat(3,1fr)}
+ .pieceGroup:nth-child(3)>div{grid-template-columns:1fr 1fr}
+ .pieceGroup button{min-height:80px}
+ .pieceGroup .form{--unit:clamp(12px,3.6vw,16px)}
+ .countDuel .form{--unit:16px}
+ .countDuel img{width:38px}
+ .countDuel>div{padding:9px}
+}
+
+.trail b{width:94%;text-align:center;line-height:1.45;text-wrap:balance;top:47px}
+
+/* Keep Japanese headings and short descriptions together. */
+:lang(ja):is(h1,h2,h3,summary,.modes p,.game p,.duo p,.text p,.how p,.lab p,.talk strong,.quizScores small,.trail b){text-wrap:balance;line-break:strict}
+html:lang(ja) .text p{line-break:strict;word-break:auto-phrase}
+html:lang(ja) .shelf .skin span{display:block;text-align:center;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;min-height:0}
+@media(max-width:360px){
+ .guideRow h1{font-size:29px}
+ .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html:lang(ja) .modes h3{font-size:clamp(18px,1.8vw,21px)}
+.duo img{height:auto;aspect-ratio:1.15;object-position:50% 44%}
+html:lang(ja) :is(.duo p,.modes p,.how p,.game p){word-break:auto-phrase;text-wrap:balance}
+body #passport,body:has(#duel) #passport{position:static;margin:22px auto 42px;width:fit-content;max-width:95%}
+
+body #passport{background:linear-gradient(115deg,#e1faf5,#eeedff);border:1px solid #cce6ed;border-radius:24px;padding:16px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;text-align:left;color:#162952;box-shadow:0 5px 0 #d9e9ef;line-height:1.5}
+#passport img{width:66px;height:76px;filter:drop-shadow(0 4px 3px #173e5624)}
+#passport .stampSpeech{display:block;position:relative;background:white;padding:12px 18px;border-radius:18px;text-wrap:balance}
+.stampSpeech:before{content:'';position:absolute;left:-8px;top:44%;border:9px solid transparent;border-right-color:white;border-left:0}
+.stampSpeech strong{font:normal clamp(17px,2vw,21px)/1.45 KadoriaRound,sans-serif}
+.stampSpeech small{display:block;margin-top:3px;font-size:14px;color:#3d4874}
+#passport .stampOpen{display:flex;justify-content:center;align-items:center;gap:10px;background:#453bc6;color:white;padding:11px 17px;border-radius:30px;font-size:15px;box-shadow:0 3px #292884}
+#passport:hover .stampOpen{background:#3329ae}
+#passport b{color:white}
+@media(max-width:740px){
+ body #passport{grid-template-columns:auto 1fr;gap:12px;padding:13px;width:min(92%,440px)}
+ #passport img{width:49px;height:62px}
+ #passport .stampSpeech{padding:10px 12px}
+ html:lang(ja) .stampSpeech small{white-space:pre-line;font-size:clamp(12px,3.5vw,14px)}
+ html:lang(ja) .stampSpeech strong{font-size:clamp(14px,4.35vw,17px)}
+ #passport .stampOpen{grid-column:1/-1;justify-self:center;padding:8px 23px;margin-bottom:3px}
+}
