@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f7f4">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co https://rcbadwlxmcwymwgnirpu.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-G7icuxiqaCo29+O+acyZOn1ZXc1VrOCpgqWtlhlgKFE='; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nyqpidrtozxoloftqauj.supabase.co https://rcbadwlxmcwymwgnirpu.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-BBdT62gApPWV6bZpM1sqvm5ekRFu6U8iHVDDFWLPQRg='; form-action 'none'; base-uri 'none'">
 <title>カドリア｜運営ダッシュボード</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -78,6 +78,15 @@ a{color:#14675a}footer{text-align:center;margin-top:20px}
 <p class="muted">カドリア運営用のパスワードを入力してください。GoogleやAppleのパスワードは使いません。</p>
 </form>
 <div id="panel" hidden>
+<section id="iosControl" hidden><h2>iPhone 必須アップデート</h2>
+<p id="iosNow"></p>
+<label>配信済みのバージョン <input id="iosVersion" placeholder="例 1.0.3" inputmode="text" maxlength="14"></label>
+<button id="iosStart" type="button">この版未満は更新必須</button>
+<button id="iosStop" type="button">必須更新を解除</button>
+<p class="muted">全地域への配信を確認後に設定してください。指定した版より古いアプリだけが対象です。1.0.2以降が対象です。次のPLAYまたは新規対戦時に確認します。</p>
+<p id="iosMessage" role="status"></p></section>
+
+
 <section id="moderation" hidden><div class="row"><h2>本番のプレイヤー通報</h2><strong id="unread"></strong></div>
 <div class="opsButtons"><select id="scope" aria-label="通報の状態"><option value="open">未対応</option><option value="paused">利用停止中</option><option value="done">対応済み</option></select><button id="loadReports">再読み込み</button></div>
 <p role="status" id="reviewStatus"></p><div id="queue"></div></section>
@@ -214,10 +223,36 @@ async function post(path,body,auth,method='POST'){
 function leave(){
  resetReview();
  $('change').reset();put('pwstatus','');$('change').parentElement.open=false;
- ++seq;clearInterval(timer);const old=token;token='';busy=false;note();
+ ++seq;clearInterval(timer);$('iosControl').hidden=true;iosRev=null;const old=token;token='';busy=false;note();
  $('login').hidden=false;$('panel').hidden=true;$('exit').hidden=true;$('enter').disabled=false;$('refresh').disabled=false;$('login').reset();
  if(old)post('/auth/v1/logout?scope=local',{},old).catch(()=>{});
 }
+let iosRev=null,iosSaving=false;
+async function iosPolicy(minimum=null){
+ const auth=token;
+ if(!auth||iosSaving)return;
+ const write=minimum!==null;
+ if(write&&(iosRev===null||minimum&&!/^[1-9]\d{0,3}\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})$/.test(minimum))){
+  put('iosMessage','配信済みの版を 1.0.3 の形式で入力してください。');return;
+ }
+ if(write&&!confirm(minimum?minimum+' 未満の対応アプリでは更新するまで遊べません。全地域で配信済みですか？':'必須更新を解除しますか？'))return;
+ iosSaving=true;
+ try{
+  const data=await post('/rest/v1/rpc/kadoria_ops_live_ios',{minimum,revision:iosRev},auth);
+  if(auth!==token)return;
+  iosRev=data.revision;
+  $('iosControl').hidden=false;
+  put('iosNow',data.minimum?'必須更新中　'+data.minimum+' 未満':'現在は制限なし');
+  $('iosStop').disabled=!data.minimum;
+  if(write)put('iosMessage','反映しました');
+ }catch{
+  if(token===auth){iosRev=null;put('iosMessage','設定を確認できません。再読み込みしてください。');}
+ }finally{iosSaving=false;}
+}
+$('iosStart').onclick=()=>{const v=$('iosVersion').value.trim();if(v)iosPolicy(v);else put('iosMessage','版を入力してください。');};
+$('iosStop').onclick=()=>iosPolicy('');
+
+
 async function update(){
  if(!token||busy)return;
  const ticket=seq;busy=true;$('refresh').disabled=true;
@@ -228,7 +263,7 @@ async function update(){
  const data=await resp.json();
  for(const [k,v] of Object.entries(ads?.revenue||{}))if(/^(levelplay|spend)(7|30)$/.test(k))data.revenue[k]=v;
  if(seq!==ticket)return;
- paint(data);note();if(!$("decision").open) await review();
+ paint(data);note();void iosPolicy();if(!$("decision").open) await review();
  }catch(e){
  if(seq!==ticket)return;
  if(e===401||e===403){leave();note('閲覧権限または有効期限を確認し、再ログインしてください。')}
