@@ -25,8 +25,8 @@
   $('blockpic').src=new URL('sets/'+skin.dataset.id+'-block.webp',base)
   $('blockpic').parentElement.hidden=plain||mystery
   $('caption').querySelector('h3').textContent=plain?character.dataset.name:mystery?'':skin.textContent
-  $('caption').querySelector('small').textContent=plain?'ORIGINAL':mystery?t('未公開','Mystery'):skin.dataset.meta
-  $('plain').textContent=plain&&mystery?t('未公開の姿に戻す','Mystery'):plain?t('着せ替える','Wear outfit'):t('通常の姿','Original')
+  $('caption').querySelector('small').textContent=plain?'ORIGINAL':mystery?t('宝箱の中身はひみつ！','A treasure chest surprise!'):skin.dataset.meta
+  $('plain').textContent=plain&&mystery?t('宝箱に戻す','Treasure chest'):plain?t('着せ替える','Wear outfit'):t('通常の姿','Original')
  }
  tabs.forEach(b=>b.onclick=()=>{character=b;plain=true;show()})
  skins.forEach(b=>b.onclick=()=>{chosen=null;skin=b;plain=false;show()})
@@ -40,7 +40,7 @@
  const groups=all('#filters button')
  groups.forEach(b=>b.onclick=()=>{
   selected(groups,b)
-  const g=b.dataset.group,locked=g==='locked'
+  const g=b.dataset.group,locked=g==='treasure'
   for(const x of skins)x.hidden=g!=='all'&&x.dataset.kind!==g
   for(const x of all('.mystery'))x.hidden=!locked&&g!=='all'
 
@@ -49,5 +49,5 @@
   if(!locked){skin=skins.find(x=>!x.hidden);plain=false;show()}
   else{plain=false;show()}
  })
- groups[new URLSearchParams(location.search).get('tab')==='locked'?groups.length-1:0].click()
+ groups[new URLSearchParams(location.search).get('tab')==='locked'||new URLSearchParams(location.search).get('tab')==='treasure'?groups.length-1:0].click()
 })()

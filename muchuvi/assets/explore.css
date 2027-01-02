@@ -96,3 +96,5 @@ nav.jumpbar a{padding:2px 0}
 #caption h3:empty{display:none}
 #caption:has(h3:empty) small{display:inline-block;padding:4px 18px;background:#e1e5f4;border-radius:20px;color:#485470;font-size:15px}
 @media(max-width:960px){#book .mystery{padding:4%}}
+body #book .shelf [hidden]{display:none}#book .shelf .mystery img{height:auto;width:84%;aspect-ratio:1}#book .shelf .mystery span{color:#584381;font-weight:800;letter-spacing:2px}
+@media(max-width:540px){#book:has(#filters [aria-pressed=true]:is([data-group=shop],[data-group=poke],[data-group=treasure])) .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}#book .shelf .skin img{max-height:90px}}

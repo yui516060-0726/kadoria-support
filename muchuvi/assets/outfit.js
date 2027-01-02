@@ -4,7 +4,7 @@
  const t=(j,e)=>document.documentElement.lang==='ja'?j:e
  const base=new URL('.',document.currentScript.src),url=p=>new URL(p,base).href
  const skins=[...document.querySelectorAll('.skin')]
- const themes=['star','thunder','seasons','ocean','moon','dragon','garden','candy','aurora','clock','sakura','cosmos','moon','cosmos','garden','sakura','seasons','candy','dragon','ocean','star','aurora']
+ const themes=['star','moon','cosmos','sakura','candy','garden','sakura','garden','sakura','seasons','candy']
  const sources=new Set([1001,1002,1004,1005,1006,1008,1009,1010,1011,1012])
  const movie=$('fxWell').querySelector('video'),face=$('starModel').querySelector('img')
  const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
